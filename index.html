@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Casamento V&T</title>
+
+        <link rel="icon" href="favicon/favicon.ico">
+        <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+
+        <link rel="stylesheet" href="CSS/base.css">
+        <link rel="stylesheet" href="CSS/index.css">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300&display=swap" rel="stylesheet">
+    </head>
+
+<body>
+
+<nav class="menu">
+    <input type="checkbox" id="menu-check">
+    
+    <label for="menu-check" class="menu-icon">
+        <span class="menu-text">MENU</span> <div class="hamburguer">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </label>
+
+    <div class="menu-links">
+        <a href="index.html">Home</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="presentes.html">Lista de Presentes</a>
+        <a href="convidados.html">Confirmar Presença</a>
+    </div>
+</nav>
+
+<section id="home" class="hero">
+    <div class="overlay">
+        <img class="logo-casal" src="IMAGENS/logo.webp" alt="Vitória e Thiago">
+        <p class="data">02 DE JANEIRO DE 2027</p>
+        <h1>Vitória & Thiago</h1>
+    </div>
+</section>
+
+<section class="intro">
+
+<h2>ELA DISSE SIM!</h2>
+
+<p>
+Tudo começou de um jeito simples, sem que soubéssemos que estávamos dando o primeiro passo para uma vida inteira juntos.
+Com o tempo, vieram as risadas, os desafios, as conquistas e a certeza de que queríamos continuar escolhendo um ao outro,
+todos os dias.
+</p>
+
+</section>
+
+<section class="historia">
+
+<h2>E O NOSSO GRANDE DIA ESTÁ CHEGANDO!</h2>
+
+<p>
+Agora, depois de tantos sonhos compartilhados, chegou a hora de transformar esse “sim” em uma nova etapa da nossa história.
+E, para nós, não faria sentido viver esse momento sem a presença de quem amamos.
+
+Esperamos vocês para celebrar conosco o início da nossa vida a dois!
+</p>
+
+<div class="data-final">
+    <img class="logo-casal" src="IMAGENS/logo.webp" alt="Vitória e Thiago">
+    <h2>02 DE JANEIRO DE 2027</h2>
+<section class="contador">
+
+<h2>Faltam</h2>
+
+<div id="countdown">
+
+<div class="tempo">
+<span id="dias">0</span>
+<p>Dias</p>
+</div>
+
+<div class="tempo">
+<span id="horas">0</span>
+<p>Horas</p>
+</div>
+
+<div class="tempo">
+<span id="minutos">0</span>
+<p>Minutos</p>
+</div>
+
+<div class="tempo">
+<span id="segundos">0</span>
+<p>Segundos</p>
+</div>
+
+</div>
+
+</section>
+</div>
+
+<div>
+<h3 class="maiusculo">Local da cerimônia</h3>
+
+<p class="local">Igreja de Santa Luzia, Praça Monsenhor Sabino, 103, Jijoca de Jericoacoara - CE</p>
+
+<p> <b> ÁS 14:30 HRS </b> </p>
+
+<a class="botao-mapa" href="https://maps.app.goo.gl/x5A27JFKFdva1foy5" target="_blank">
+📍 Ver localização
+</a>
+
+<h3 class="maiusculo">Local da recepção</h3>
+
+<p class="local">Paraíso Verão Pousada e Restaurante, Lagoa do Paraíso, Jijoca de Jericoacoara - CE</p>
+
+<a class="botao-mapa" href="https://maps.app.goo.gl/NzaQWGZjrG6NKPiEA" target="_blank">
+📍 Ver localização
+</a>
+</div>
+
+</section>
+
+<section class="foto">
+
+<img src="IMAGENS/lagoa-paraiso.jpg">
+
+</section>
+
+<script>
+
+const dataCasamento = new Date("2027-01-02T16:00:00").getTime();
+
+const contador = setInterval(function(){
+
+const agora = new Date().getTime();
+const distancia = dataCasamento - agora;
+
+const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+document.getElementById("dias").innerHTML = dias;
+document.getElementById("horas").innerHTML = horas;
+document.getElementById("minutos").innerHTML = minutos;
+document.getElementById("segundos").innerHTML = segundos;
+
+},1000);
+
+</script>
+
+<section class="atalhos-finais">
+    <h2 class="titulo-sessao">Não perca nada!</h2>
+    
+    <div class="container-cards">
+        <div class="card-link">
+            <div class="icone-card">📸</div>
+            <h3>Nossas Fotos</h3>
+            <p>Veja nosso pré-wedding em Jaraguá do sul - SC.</p>
+            <a href="galeria.html" class="btn-atalho">VER GALERIA</a>
+        </div>
+
+        <div class="card-link">
+            <div class="icone-card">🎁</div>
+            <h3>Presentes</h3>
+            <p>Ajude-nos a começar nossa vida a dois ou nossa Lua de Mel.</p>
+            <a href="presentes.html" class="btn-atalho">DAR UM MIMO</a>
+        </div>
+
+        <div class="card-link">
+            <div class="icone-card">📅</div>
+            <h3>Sua Presença</h3>
+            <p>Confirme até o dia 30/11/2026 para nos organizarmos.</p>
+            <a href="convidados.html" class="btn-atalho">CONFIRMAR AGORA</a>
+        </div>
+    </div>
+</section>
+
+<footer class="rodape">
+    <div class="footer-content">
+        <p class="frase-footer">"¹⁴ Acima de tudo, porém, revistam-se do amor, que é o elo perfeito. Colossenses 3:14"</p>
+        <h2 class="hashtag">#VitoriaEThiago</h2>
+        <div class="social-links">
+            <span>Siga nossa contagem regressiva!</span>
+        </div>
+        <hr class="divisor-footer">
+        <p class="creditos">© 2026 - Desenvolvido Thiago F.</p>
+    </div>
+</footer>
+
+</body>
+</html>

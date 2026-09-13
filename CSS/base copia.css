@@ -1,0 +1,197 @@
+/* Isso limpa as margens e garante que o cálculo de tamanho seja perfeito */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Impede que o site "dance" para os lados se algo vazar */
+    overflow-x: hidden; 
+    width: 100%;
+}
+
+body{
+margin:0;
+padding-top:59px;
+font-family:'Montserrat', sans-serif;
+background:#fc6603;
+color:white;
+text-align:center;
+}
+
+
+
+h2, h3{
+font-family:'Playfair Display', serif;
+letter-spacing:3px;
+}
+
+/*
+.menu{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(0,0,0,0.4);
+padding:20px;
+text-align:center;
+z-index:1000;
+}
+
+
+.menu a{
+color:white;
+margin:0 25px;
+text-decoration:none;
+font-size:14px;
+letter-spacing:2px;
+}
+
+.menu a:hover{
+opacity:0.7;
+}
+*/
+
+/* --- ESTILO PARA DESKTOP (PC) --- */
+#menu-check, .menu-icon {
+    display: none; /* Esconde o botão de hambúrguer no PC */
+}
+
+
+.menu {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    z-index: 1000;
+    display: flex;
+    justify-content: center; /* Centraliza no PC */
+}
+
+.menu-links a {
+    color: white;
+    margin: 0 20px;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+/* --- ESTILO PARA CELULAR (MOBILE) --- */
+@media (max-width: 768px) {
+
+    .menu {
+        display: flex;
+        justify-content: flex-end; /* Alinha o conjunto à direita */
+        padding: 18px 20px;
+        align-items: center;
+    }
+
+    /* O container que guarda o texto e os traços */
+    .menu-icon {
+        display: flex !important;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        z-index: 1100;
+    }
+
+    /* Formatação da palavra MENU */
+    .menu-text {
+        color: white;
+        font-size: 14px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        /* Resetando propriedades que podem ter vindo de spans genéricos */
+        background: none !important;
+        width: auto !important;
+        height: auto !important;
+    }
+
+    /* Estilo exclusivo para os 3 TRACINHOS */
+    .hamburguer span {
+        display: block;
+        width: 22px;
+        height: 3px;
+        background: white;
+        margin: 4px 0;
+        transition: 0.3s;
+        border-radius: 2px;
+    }
+
+    /* Esconde os links por padrão no celular */
+    .menu-links {
+        position: fixed; /* Mudei para fixed para garantir que cubra a tela */
+        top: 0;
+        right: -100%; 
+        background: rgba(0, 0, 0, 0.95);
+        width: 70%;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* Centraliza os links verticalmente */
+        align-items: center;
+        transition: 0.5s;
+        z-index: 1050;
+    }
+
+    .menu-links a {
+        margin: 15px 0;
+        font-size: 18px;
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* A MÁGICA: Abre o menu */
+    #menu-check:checked ~ .menu-links {
+        right: 0;
+    }
+}
+
+.rodape {
+    background-color: #333; /* Um cinza bem escuro quase preto */
+    color: white;
+    padding: 40px 20px 20px;
+    text-align: center;
+}
+
+.frase-footer {
+    font-style: italic;
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 10px;
+}
+
+.hashtag {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    color: #fc6603; /* Seu laranja dando o destaque final */
+}
+
+.divisor-footer {
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 20px auto;
+    width: 50%;
+}
+
+.creditos {
+    font-size: 11px;
+    opacity: 0.6;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Ajuste Mobile */
+@media (max-width: 768px) {
+    .divisor-footer {
+        width: 80%;
+    }
+    .hashtag {
+        font-size: 20px;
+    }
+}
+

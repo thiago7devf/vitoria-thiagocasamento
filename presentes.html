@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+<meta charset="UTF-8">
+<title>Presentes</title>
+
+<link rel="stylesheet" href="CSS/base.css">
+<link rel="stylesheet" href="CSS/presentes.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<nav class="menu">
+    <input type="checkbox" id="menu-check">
+    
+    <label for="menu-check" class="menu-icon">
+        <span class="menu-text">MENU</span> <div class="hamburguer">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </label>
+
+    <div class="menu-links">
+        <a href="index.html">Home</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="presentes.html">Lista de Presentes</a>
+        <a href="convidados.html">Confirmar Presença</a>
+    </div>
+</nav>
+
+<section class="intro-presentes">
+    <h1>Lista de Presentes</h1>
+    <div class="divisor-charme"></div>
+    <p>
+        Queridos amigos e familiares, ficaremos imensamente felizes com sua presença no nosso casamento.
+        Para nos presentear e ajudar a construir nossa vida a dois, 
+        escolham uma das opções abaixo. Salientamos que as descrições e imagens são meramente ilustrativas,
+        apenas para deixar este momento mais descontraído.
+    </p>
+</section>
+
+<div id="lista-presentes"></div>
+
+
+<div id="pix-modal" class="pix-modal">
+
+<div class="pix-box">
+
+<span class="fechar-modal" onclick="fecharPix()">×</span>
+
+<img id="pix-foto">
+
+<h2 id="pix-nome"></h2>
+
+<p id="pix-valor"></p>
+
+<div id="pix-descricao"></div>
+
+<div id="qrcode"></div>
+
+<input id="pix-copia" readonly>
+
+<button onclick="copiarPix()">Copiar PIX</button>
+
+</div>
+
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+
+fetch("https://script.google.com/macros/s/AKfycbzmQf1piA5ikCxgfEKzLWvi3ThreD8W6rv8870JCoMEjLtMS3gny5_ce0xJPBES3oN6/exec")
+.then(res => res.json())
+.then(data => {
+
+var container = document.getElementById("lista-presentes");
+
+data.forEach(presente => {
+
+container.innerHTML += `
+
+<div class="presente-card">
+
+<img src="${presente.foto}">
+
+<div class="presente-info">
+
+<h3>${presente.nome}</h3>
+
+<p>${Number(presente.valor).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</p>
+
+</div>
+
+<button onclick="abrirPix('${presente.nome}',${presente.valor},'${presente.foto}')">
+Presentear
+</button>
+
+</div>
+
+`;
+
+});
+
+});
+
+
+function limparTexto(txt,limite){
+
+txt = txt
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"")
+.replace(/[^a-zA-Z0-9 ]/g,"")
+.trim();
+
+return txt.substring(0,limite);
+
+}
+
+
+function crc16(payload) {
+
+function ord(str) {
+return str.charCodeAt(0);
+}
+
+let crc = 0xFFFF;
+
+for (let i = 0; i < payload.length; i++) {
+
+crc ^= ord(payload[i]) << 8;
+
+for (let j = 0; j < 8; j++) {
+
+if ((crc & 0x8000) !== 0) {
+crc = (crc << 1) ^ 0x1021;
+} else {
+crc <<= 1;
+}
+
+}
+
+}
+
+crc &= 0xFFFF;
+
+return crc.toString(16).toUpperCase().padStart(4, '0');
+
+}
+
+
+function gerarPix(chave, nome, cidade, valor){
+
+function emv(id, value){
+return id + value.length.toString().padStart(2,'0') + value;
+}
+
+nome = limparTexto(nome,25);
+cidade = limparTexto(cidade,15);
+
+let payload = "";
+
+payload += "000201";
+
+payload += emv("26",
+emv("00","BR.GOV.BCB.PIX") +
+emv("01",chave)
+);
+
+payload += "52040000";
+payload += "5303986";
+
+payload += emv("54",Number(valor).toFixed(2));
+
+payload += "5802BR";
+
+payload += emv("59",nome);
+
+payload += emv("60",cidade);
+
+/* campo adicional obrigatório para alguns bancos */
+
+payload += "62070503***";
+
+payload += "6304";
+
+payload += crc16(payload);
+
+return payload;
+
+}
+
+
+function abrirPix(nome,valor,foto){
+
+let chavePix = "thiagofelixp10@gmail.com";
+
+let nomeRecebedor = "THIAGO F SANTOS";
+
+let cidade = "JOINVILLE";
+
+let pix = gerarPix(chavePix,nomeRecebedor,cidade,valor);
+
+document.getElementById("pix-modal").style.display="flex";
+
+document.getElementById("pix-nome").innerText = nome;
+
+document.getElementById("pix-valor").innerText =
+Number(valor).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+document.getElementById("pix-foto").src = foto;
+
+document.getElementById("pix-copia").value = pix;
+
+document.getElementById("pix-descricao").innerText =
+"Nome: Thiago Felix dos Santos • Banco: INTER";
+
+document.getElementById("qrcode").innerHTML="";
+
+new QRCode(document.getElementById("qrcode"),{
+text:pix,
+width:180,
+height:180
+});
+
+}
+
+
+function copiarPix(){
+
+let pix = document.getElementById("pix-copia").value;
+
+navigator.clipboard.writeText(pix).then(()=>{
+
+alert("PIX copiado!");
+
+});
+
+}
+
+
+function fecharPix(){
+
+document.getElementById("pix-modal").style.display="none";
+
+}
+
+</script>
+<footer class="rodape">
+    <div class="footer-content">
+        <p class="frase-footer">"¹⁴ Acima de tudo, porém, revistam-se do amor, que é o elo perfeito. Colossenses 3:14"</p>
+        <h2 class="hashtag">#VitoriaEThiago</h2>
+        <div class="social-links">
+            <span>Siga nossa contagem regressiva!</span>
+        </div>
+        <hr class="divisor-footer">
+        <p class="creditos">© 2026 - Desenvolvido Thiago F.</p>
+    </div>
+</footer>
+</body>
+</html>
