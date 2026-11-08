@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+<meta charset="UTF-8">
+<title>Galeria de fotos</title>
+<link rel="stylesheet" href="CSS/base.css">
+<link rel="stylesheet" href="CSS/galeria.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<nav class="menu">
+    <input type="checkbox" id="menu-check">
+    
+    <label for="menu-check" class="menu-icon">
+        <span class="menu-text">MENU</span> <div class="hamburguer">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </label>
+
+    <div class="menu-links">
+        <a href="index.html">Home</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="presentes.html">Lista de Presentes</a>
+        <a href="convidados.html">Confirmar Presença</a>
+    </div>
+</nav>
+
+    <section class="cabecalho-galeria">
+        <h1>Nossa Galeria</h1>
+        <p>"A prévia perfeita de uma história que está só começando." </p>
+    </section>
+
+    <section class="galeria">
+    <img src="IMAGENS/FOTOS/IMG_1315.webp">
+    <img src="IMAGENS/FOTOS/IMG_1339.webp">
+    <img src="IMAGENS/FOTOS/IMG_1367.webp">
+    <img src="IMAGENS/FOTOS/IMG_1371.webp">
+    <img src="IMAGENS/FOTOS/IMG_1378.webp">
+    <img src="IMAGENS/FOTOS/IMG_1391.webp">
+    <img src="IMAGENS/FOTOS/IMG_1392.webp">
+    <img src="IMAGENS/FOTOS/IMG_1419.webp">
+    <img src="IMAGENS/FOTOS/IMG_1420.webp">
+    <img src="IMAGENS/FOTOS/IMG_1423.webp">
+    <img src="IMAGENS/FOTOS/IMG_1425.webp">
+    <img src="IMAGENS/FOTOS/IMG_1429.webp">
+    <img src="IMAGENS/FOTOS/IMG_1453.webp">
+    <img src="IMAGENS/FOTOS/IMG_1457.webp">
+    <img src="IMAGENS/FOTOS/IMG_1465.webp">
+    <img src="IMAGENS/FOTOS/IMG_1480.webp">
+    <img src="IMAGENS/FOTOS/IMG_1493.webp">
+    <img src="IMAGENS/FOTOS/IMG_1500.webp">
+    <img src="IMAGENS/FOTOS/IMG_1502.webp">
+    <img src="IMAGENS/FOTOS/IMG_1509.webp">
+    <img src="IMAGENS/FOTOS/IMG_1514.webp">
+    <img src="IMAGENS/FOTOS/IMG_1516.webp">
+    <img src="IMAGENS/FOTOS/IMG_1583.webp">
+    <img src="IMAGENS/FOTOS/IMG_1589.webp">
+    <img src="IMAGENS/FOTOS/IMG_1594.webp">
+    <img src="IMAGENS/FOTOS/IMG_1612.webp">
+    <img src="IMAGENS/FOTOS/IMG_1622.webp">
+    <img src="IMAGENS/FOTOS/IMG_1624.webp">
+    <img src="IMAGENS/FOTOS/IMG_1626.webp">
+    <img src="IMAGENS/FOTOS/IMG_1640.webp">
+    <img src="IMAGENS/FOTOS/IMG_1656.webp">
+    <img src="IMAGENS/FOTOS/IMG_1661.webp">
+    <img src="IMAGENS/FOTOS/IMG_1690.webp">
+    <img src="IMAGENS/FOTOS/IMG_1694.webp">
+    <img src="IMAGENS/FOTOS/IMG_1699.webp">
+    <img src="IMAGENS/FOTOS/IMG_1700.webp">
+</section>
+
+<div id="lightbox" class="lightbox">
+
+<button class="prev">&#10094;</button>
+
+<img id="lightbox-img">
+
+<button class="next">&#10095;</button>
+
+</div>
+
+<script>
+
+const imagens = document.querySelectorAll(".galeria img");
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+
+const prev = document.querySelector(".prev");
+const next = document.querySelector(".next");
+
+let indexAtual = 0;
+
+function mostrarImagem(index){
+lightbox.style.display = "flex";
+lightboxImg.src = imagens[index].src;
+}
+
+imagens.forEach((img, index) => {
+img.addEventListener("click", () => {
+indexAtual = index;
+mostrarImagem(indexAtual);
+});
+});
+
+next.addEventListener("click", () => {
+indexAtual++;
+
+if(indexAtual >= imagens.length){
+indexAtual = 0;
+}
+
+mostrarImagem(indexAtual);
+});
+
+prev.addEventListener("click", () => {
+indexAtual--;
+
+if(indexAtual < 0){
+indexAtual = imagens.length - 1;
+}
+
+mostrarImagem(indexAtual);
+});
+
+lightbox.addEventListener("click", (e) => {
+if(e.target === lightbox){
+lightbox.style.display = "none";
+}
+});
+
+</script>
+
+
+
+<footer class="rodape">
+    <div class="footer-content">
+        <p class="frase-footer">"¹⁴ Acima de tudo, porém, revistam-se do amor, que é o elo perfeito. Colossenses 3:14"</p>
+        <h2 class="hashtag">#VitoriaEThiago</h2>
+        <div class="social-links">
+            <span>Siga nossa contagem regressiva!</span>
+        </div>
+        <hr class="divisor-footer">
+        <p class="creditos">© 2026 - Desenvolvido Thiago F.</p>
+    </div>
+</footer>
+</body>
+</html>
