@@ -1,0 +1,226 @@
+.barra-topo-acao {
+    max-width: 900px;
+    margin: 0 auto 24px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+
+.botoes-topo-grupo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+
+
+.btn-acao-principal {
+    display: inline-block;
+    background: white;
+    color: #fc6603;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.btn-acao-principal:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+}
+#aviso-principal {
+    margin-top: 12px;
+    font-size: 13px;
+    min-height: 18px;
+}
+
+/* Modal / Popup de Upload */
+.modal-upload {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(6px);
+    z-index: 2500;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+.modal-upload.ativo {
+    display: flex;
+}
+.modal-caixa {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: #222;
+    color: white;
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.modal-caixa h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+.modal-caixa p {
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0.9;
+    margin-bottom: 16px;
+}
+.fechar-modal {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+    line-height: 1;
+}
+.btn-escolher-arquivos {
+    display: inline-block;
+    width: 100%;
+    padding: 11px 16px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px dashed rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+.qtd-selecionada {
+    font-size: 13px;
+    color: #ffb07a;
+    margin-bottom: 14px;
+    min-height: 18px;
+}
+.btn-enviar-fotos {
+    width: 100%;
+    padding: 12px 18px;
+    background: #fc6603;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+.btn-enviar-fotos:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+#status-modal {
+    margin-top: 12px;
+    font-size: 13px;
+    min-height: 18px;
+}
+
+/* Cards e ações da galeria dinâmica */
+.card-grande-dia {
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.card-grande-dia img {
+    border-radius: 0;
+    animation: none;
+    opacity: 1;
+    transform: none;
+}
+.card-acoes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    font-size: 13px;
+    background: rgba(0, 0, 0, 0.35);
+    gap: 8px;
+}
+.btn-curtir {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+}
+.btn-baixar {
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    padding: 5px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 5px;
+    transition: background 0.2s ease;
+}
+.btn-baixar:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* Ajuste da imagem ativa no Lightbox para permitir swipe fluido */
+.lightbox.ativo #lightbox-img {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+}
+
+/* Botões Curtir e Baixar dentro do Lightbox */
+.lightbox-acoes {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3002;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.lightbox-btn-curtir {
+    background: rgba(25, 25, 25, 0.9);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+.lightbox-baixar {
+    background: #fc6603;
+    color: white;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+.lightbox-baixar:hover {
+    opacity: 0.92;
+}

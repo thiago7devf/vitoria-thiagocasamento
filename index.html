@@ -22,18 +22,24 @@
 
 <nav class="menu">
     <input type="checkbox" id="menu-check">
-    
     <label for="menu-check" class="menu-icon">
-        <span class="menu-text">MENU</span> <div class="hamburguer">
+        <span class="menu-text">MENU</span>
+        <div class="hamburguer">
             <span></span>
             <span></span>
             <span></span>
         </div>
     </label>
-
     <div class="menu-links">
         <a href="index.html">Home</a>
-        <a href="galeria.html">Galeria</a>
+        <div class="menu-dropdown">
+            <button type="button" class="dropdown-toggle">Galeria ▾</button>
+            <div class="dropdown-menu">
+                <a href="pre_wedding_1.html">Pré-Wedding 1</a>
+                <a href="pre_wedding_2.html">Pré-Wedding 2</a>
+                <a href="grande_dia.html">O Grande Dia</a>
+            </div>
+        </div>
         <a href="presentes.html">Lista de Presentes</a>
         <a href="convidados.html">Confirmar Presença</a>
     </div>
@@ -104,24 +110,23 @@ Esperamos vocês para celebrar conosco o início da nossa vida a dois!
 </section>
 </div>
 
-<div>
-<h3 class="maiusculo">Local da cerimônia</h3>
+<div class="locais-grid">
+    <div class="card-local">
+        <h3 class="maiusculo">Local da cerimônia</h3>
+        <p class="local">Igreja de Santa Luzia, Praça Monsenhor Sabino, 103, Jijoca de Jericoacoara - CE</p>
+        <p class="horario-cerimonia"><b>ÀS 14:30 HRS</b></p>
+        <a class="botao-mapa" href="https://maps.app.goo.gl/x5A27JFKFdva1foy5" target="_blank">
+             Ver localização
+        </a>
+    </div>
 
-<p class="local">Igreja de Santa Luzia, Praça Monsenhor Sabino, 103, Jijoca de Jericoacoara - CE</p>
-
-<p> <b> ÁS 14:30 HRS </b> </p>
-
-<a class="botao-mapa" href="https://maps.app.goo.gl/x5A27JFKFdva1foy5" target="_blank">
-📍 Ver localização
-</a>
-
-<h3 class="maiusculo">Local da recepção</h3>
-
-<p class="local">Paraíso Verão Pousada e Restaurante, Lagoa do Paraíso, Jijoca de Jericoacoara - CE</p>
-
-<a class="botao-mapa" href="https://maps.app.goo.gl/NzaQWGZjrG6NKPiEA" target="_blank">
-📍 Ver localização
-</a>
+    <div class="card-local">
+        <h3 class="maiusculo">Local da recepção</h3>
+        <p class="local">Paraíso Verão Pousada e Restaurante, Lagoa do Paraíso, Jijoca de Jericoacoara - CE</p>
+        <a class="botao-mapa" href="https://maps.app.goo.gl/NzaQWGZjrG6NKPiEA" target="_blank">
+             Ver localização
+        </a>
+    </div>
 </div>
 
 </section>
@@ -134,7 +139,7 @@ Esperamos vocês para celebrar conosco o início da nossa vida a dois!
 
 <script>
 
-const dataCasamento = new Date("2027-01-02T14:30:00").getTime();
+const dataCasamento = new Date("2027-01-02T16:00:00").getTime();
 
 const contador = setInterval(function(){
 
@@ -153,6 +158,20 @@ document.getElementById("segundos").innerHTML = segundos;
 
 },1000);
 
+document.querySelectorAll(".dropdown-toggle").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        btn.parentElement.classList.toggle("aberto");
+    });
+});
+
+document.addEventListener("click", () => {
+    document.querySelectorAll(".menu-dropdown.aberto").forEach((el) => {
+        el.classList.remove("aberto");
+    });
+});
+
 </script>
 
 <section class="atalhos-finais">
@@ -163,7 +182,7 @@ document.getElementById("segundos").innerHTML = segundos;
             <div class="icone-card">📸</div>
             <h3>Nossas Fotos</h3>
             <p>Veja nosso pré-wedding em Jaraguá do sul - SC.</p>
-            <a href="galeria.html" class="btn-atalho">VER GALERIA</a>
+            <a href="pre_wedding_1.html".html" class="btn-atalho">VER GALERIA</a>
         </div>
 
         <div class="card-link">

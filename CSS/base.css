@@ -85,6 +85,107 @@ opacity:0.7;
     font-size: 14px;
 }
 
+.menu-links {
+    display: flex;
+    align-items: center;
+}
+
+.menu-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-toggle {
+    background: none;
+    border: none;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: normal;
+    margin: 0 20px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.dropdown-toggle:hover {
+    opacity: 0.7;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(20, 20, 20, 0.96);
+    min-width: 190px;
+    padding: 10px 0;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    z-index: 1200;
+}
+
+.dropdown-menu a {
+    display: block;
+    margin: 0;
+    padding: 10px 16px;
+    font-size: 13px;
+    text-align: left;
+    text-transform: none;
+}
+
+.dropdown-menu a:hover {
+    background: rgba(252, 102, 3, 0.2);
+    opacity: 1;
+}
+
+/* Desktop: abre ao passar o mouse ou quando marcado via JS */
+@media (min-width: 769px) {
+    .menu-dropdown:hover .dropdown-menu,
+    .menu-dropdown.aberto .dropdown-menu {
+        display: block;
+    }
+}
+
+/* Mobile: abre em bloco dentro do menu lateral */
+@media (max-width: 768px) {
+    .menu-links {
+        align-items: center;
+    }
+
+    .menu-dropdown {
+        width: 100%;
+        text-align: center;
+    }
+
+    .dropdown-toggle {
+        margin: 12px 0;
+        font-size: 18px;
+        width: 100%;
+    }
+
+    .dropdown-menu {
+        position: static;
+        transform: none;
+        background: rgba(255, 255, 255, 0.06);
+        box-shadow: none;
+        min-width: 100%;
+        padding: 4px 0;
+        border-radius: 0;
+    }
+
+    .dropdown-menu a {
+        text-align: center;
+        font-size: 15px;
+        padding: 8px 12px;
+    }
+
+    .menu-dropdown.aberto .dropdown-menu {
+        display: block;
+    }
+}
+
 /* --- ESTILO PARA CELULAR (MOBILE) --- */
 @media (max-width: 768px) {
 
@@ -202,4 +303,7 @@ opacity:0.7;
         font-size: 20px;
     }
 }
+
+
+
 

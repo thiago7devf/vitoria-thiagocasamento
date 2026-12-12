@@ -4,33 +4,23 @@
     background-image: url("../IMAGENS/capa.webp");
     background-size: cover;
     background-position: center;
-    position: relative; /* Necessário para posicionar os elementos internos com absolute */
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: flex-end; /* Joga todo o conteúdo para a direita da tela */
+    justify-content: flex-end;
     color: white;
-    padding-right: 8%; /* Afasta um pouco da borda direita da tela */
+    padding-right: 8%;
 }
 
-/* Logo no canto superior esquerdo */
 .hero .logo-casal {
-    /*position: absolute;
-    top: 30px;
-    margin: 0;
-    height: auto;
-    display: block;
-    left: 40px;*/
     width: 130px;
-    
-    
 }
 
-/* Caixa de texto (Nome e Data) alinhada à direita */
 .overlay {
     background: rgba(0, 0, 0, 0);
     padding: 30px 40px;
     border-radius: 15px;
-    text-align: center; /* Alinha o texto da data e do nome para a direita */
+    text-align: center;
     max-width: 700px;
 }
 
@@ -42,7 +32,6 @@
     line-height: 1.1;
 }
 
-
 .data {
     font-size: 14px;
     letter-spacing: 3px;
@@ -51,94 +40,155 @@
 }
 
 .menu-icon {
-    display: none; /* Esconde o botão de hambúrguer no PC */
+    display: none;
 }
-
 
 /* --- SEÇÕES GERAIS --- */
 .intro {
-    padding: 80px 20px;
-    max-width: 700px;
+    padding: 46px 24px 18px;
+    max-width: 580px;
     margin: auto;
     text-align: center;
 }
 
-.intro h2,
-.historia h2 {
-    font-family: 'Playfair Display', serif;
-    letter-spacing: 3px;
-}
-
-.foto img {
-    width: 45%;
-    max-width: 900px;
-    margin: 40px auto;
-    display: block;
-}
-
 .historia {
-    padding: 10px 20px;
-    max-width: 700px;
+    padding: 14px 24px 18px;
+    max-width: 580px;
     margin: auto;
 }
 
-.maiusculo {
-    text-transform: uppercase;
+/* Desktop */
+.intro h2,
+.historia h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.35;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
 }
 
 
 
+.intro p,
+.historia p {
+    font-size: 14.5px;
+    line-height: 1.65;
+    margin-bottom: 12px;
+}
+
+/* --- LOGO + DATA + CONTAGEM MAIS AMARRADOS --- */
 .data-final {
-    margin-top: 20px;
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.28);
     text-align: center;
 }
 
 .data-final .logo-casal {
-    width: 120px;
+    width: 105px;
     height: auto;
     margin: 0 auto 10px auto;
     display: block;
 }
 
+.data-final > h2 {
+    font-size: 22px;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
 .contador {
-    padding: 40px 20px;
+    padding: 16px 10px 20px;
     text-align: center;
+}
+
+.contador h2 {
+    font-size: 20px;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
 }
 
 #countdown {
     display: flex;
     justify-content: center;
-    gap: 40px;
-    margin-top: 20px;
+    gap: 22px;
+    margin-top: 12px;
 }
 
 .tempo {
-    font-size: 16px;
+    min-width: 58px;
 }
 
 .tempo span {
-    font-size: 36px;
+    font-size: 30px;
     font-weight: bold;
     display: block;
+    line-height: 1.1;
+}
+
+.tempo p {
+    font-size: 12px;
+    opacity: 0.9;
+    margin: 4px 0 0 0;
+}
+
+/* --- LOCAIS COM BORDA BRANCA TRANSPARENTE --- */
+.locais-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.card-local {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+    padding: 20px 18px;
+    text-align: center;
+}
+
+.maiusculo {
+    text-transform: uppercase;
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin-top: 0;
+    margin-bottom: 8px;
 }
 
 .local {
-    font-size: 13px;
-    margin-bottom: 15px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    margin-bottom: 8px;
+}
+
+.horario-cerimonia {
+    font-size: 13.5px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
 }
 
 .botao-mapa {
     display: inline-block;
-    margin-top: 5px;
-    margin-bottom: 25px;
+    margin-top: 6px;
+    margin-bottom: 0;
     padding: 9px 19px;
     background: white;
     color: #3f5a52;
     text-decoration: none;
     border-radius: 5px;
     font-weight: bold;
+    font-size: 13px;
 }
 
+.foto img {
+    width: 45%;
+    max-width: 900px;
+    margin: 26px auto 32px;
+    display: block;
+    border-radius: 10px;
+}
 
 /* --- SEÇÃO DE ATALHOS NO RODAPÉ --- */
 .atalhos-finais {
@@ -191,13 +241,12 @@
     font-size: 13px;
 }
 
-
 /* --- AJUSTES PARA MOBILE (CELULAR) --- */
 @media (max-width: 768px) {
     .hero {
         height: 40vh;
-         background-image: url("../IMAGENS/capa.webp");
-        justify-content: center; /* Centraliza no celular para caber melhor na tela menor */
+        background-image: url("../IMAGENS/capa.webp");
+        justify-content: center;
         padding-right: 0;
         text-align: center;
         background-position: 20%;
@@ -205,12 +254,12 @@
 
     .hero .logo-casal {
         top: 20px;
-        transform: translateX(-50%); /* Centraliza a logo no topo do celular */
+        transform: translateX(-50%);
         width: 100px;
     }
 
     .overlay {
-        text-align: right; /* Centraliza o texto no celular */
+        text-align: right;
         width: 90%;
         padding: 1px;
         margin-top: 40px;
@@ -228,13 +277,44 @@
         font-weight: bold;
     }
 
-    #countdown {
-        gap: 15px;
-        flex-wrap: wrap;
+    .intro {
+        padding: 32px 18px 14px;
     }
 
-    .tempo span, .tempo p {
+    .historia {
+        padding: 10px 18px 12px;
+    }
+
+    .intro h2,
+    .historia h2 {
+        font-size: 21px;
+    }
+
+    .intro p,
+    .historia p {
         font-size: 14px;
+        line-height: 1.58;
+    }
+
+    .data-final .logo-casal {
+        width: 92px;
+    }
+
+    #countdown {
+        gap: 12px;
+    }
+
+    .tempo span {
+        font-size: 24px;
+    }
+
+    .card-local {
+        padding: 16px 14px;
+    }
+
+    .foto img {
+        width: 85%;
+        margin: 20px auto 28px;
     }
 
     .container-cards {
@@ -247,4 +327,11 @@
         max-width: 320px;
         margin-bottom: 20px;
     }
+
+    /* Dentro de @media (max-width: 768px) */
+    .intro h2,
+    .historia h2 {
+        font-size: 17px;
+        letter-spacing: 1.5px;
+}
 }

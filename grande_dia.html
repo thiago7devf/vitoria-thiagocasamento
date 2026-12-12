@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+    <meta charset="UTF-8">
+    <title>O Grande Dia - Galeria</title>
+    <link rel="stylesheet" href="CSS/base.css">
+    <link rel="stylesheet" href="CSS/galeria.css">
+    <link rel="stylesheet" href="CSS/grande_dia.css">
+    <link rel="stylesheet" href="CSS/rodape-fixo.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav class="menu">
+    <input type="checkbox" id="menu-check">
+    <label for="menu-check" class="menu-icon">
+        <span class="menu-text">MENU</span>
+        <div class="hamburguer">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </label>
+    <div class="menu-links">
+        <a href="index.html">Home</a>
+        <div class="menu-dropdown">
+            <button type="button" class="dropdown-toggle">Galeria ▾</button>
+            <div class="dropdown-menu">
+                <a href="pre_wedding_1.html">Pré-Wedding 1</a>
+                <a href="pre_wedding_2.html">Pré-Wedding 2</a>
+                <a href="grande_dia.html">O Grande Dia</a>
+            </div>
+        </div>
+        <a href="presentes.html">Lista de Presentes</a>
+        <a href="convidados.html">Confirmar Presença</a>
+    </div>
+</nav>
+
+<section class="cabecalho-galeria">
+    <h1>O Grande Dia</h1>
+    <p>"Os registros especiais feitos por quem esteve com a gente nesse dia único."</p>
+</section>
+
+<section class="barra-topo-acao">
+    <div class="botoes-topo-grupo">
+        <button type="button" id="btn-abrir-modal" class="btn-acao-principal">Enviar Fotos</button>
+        <button type="button" id="btn-abrir-modal-drive" class="btn-acao-principal">Enviar Vídeos</button>
+    </div>
+    <div id="aviso-principal"></div>
+</section>
+
+<!-- Popup / Modal de Upload de Fotos (Galeria Imediata) -->
+<div id="modal-upload" class="modal-upload" aria-hidden="true">
+    <div class="modal-caixa">
+        <button type="button" id="btn-fechar-modal" class="fechar-modal" aria-label="Fechar">×</button>
+        <h3>Eternize Esse Momento</h3>
+        <p>Flagrou um sorriso, um brinde ou um momento marcante da festa? Deixe aqui o seu registro — assim que você enviar, ele já aparece e atualiza a galeria! Selecione uma ou várias fotos do aparelho e toque em enviar.</p>
+
+        <input type="file" id="input-fotos" accept="image/*" multiple style="display: none;">
+        <button type="button" id="btn-escolher-fotos" class="btn-escolher-arquivos">Selecionar fotos no aparelho</button>
+        <div id="qtd-selecionada" class="qtd-selecionada">Nenhuma foto selecionada</div>
+
+        <button type="button" id="btn-enviar-fotos" class="btn-enviar-fotos" disabled>Enviar</button>
+        <div id="status-modal"></div>
+    </div>
+</div>
+
+<!-- Popup / Modal de Aviso antes de abrir o Google Drive -->
+<div id="modal-drive-videos" class="modal-upload" aria-hidden="true">
+    <div class="modal-caixa">
+        <button type="button" id="btn-fechar-modal-drive" class="fechar-modal" aria-label="Fechar">×</button>
+        <h3>Storytelling do Grande Dia</h3>
+        <p>
+            Ao continuar, vamos abrir a nossa pasta no <strong>Google Drive</strong> em uma nova aba para você mandar seus vídeos.
+        </p>
+        <p>
+            Lá dentro, toque no botão <strong>+</strong> (ou <strong>Novo / Upload</strong>) para enviar os arquivos do seu aparelho. Esses vídeos vão para a nossa pasta especial para montarmos o <strong>storytelling</strong> do casamento.(Por favor, não apagar nenhum video da pasta do Drive, <strong>Somente fazer Upload</strong>)
+        </p>
+
+        <a href="https://drive.google.com/drive/folders/1DnR8TCXm_4epPulzXKX1t2VXAofT3F7L"
+           id="btn-ir-drive"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn-enviar-fotos"
+           style="display: inline-block; text-decoration: none; box-sizing: border-box;">
+            Ir ao Google Drive
+        </a>
+    </div>
+</div>
+
+<section id="galeria-dinamica" class="galeria">
+    <p style="grid-column: 1 / -1; text-align: center;">Carregando fotos do grande dia...</p>
+</section>
+
+<div id="lightbox" class="lightbox">
+    <button class="lightbox-close">×</button>
+    <button class="prev">❮</button>
+    <img id="lightbox-img" src="" alt="Imagem ampliada">
+    <button class="next">❯</button>
+    <div class="lightbox-acoes">
+        <button type="button" id="lightbox-curtir" class="lightbox-btn-curtir">🤍 <span id="lightbox-qtd">0</span></button>
+        <a id="lightbox-baixar" href="#" target="_blank" download class="lightbox-baixar">⬇ Baixar foto</a>
+    </div>
+</div>
+
+<script>
+const API_URL_FOTOS = 'https://script.google.com/macros/s/AKfycbxGPoujc6NPdxHv1_OkcmNHujd7IsmPpqA1cYSHGt07koURtFxic4L-gfzB6aMndeKSPA/exec';
+
+let curtidasSalvas = JSON.parse(localStorage.getItem('curtidas_grande_dia') || '[]');
+let fotosCarregadas = [];
+let arquivosSelecionados = [];
+let indexAtual = 0;
+
+// Dropdown do menu
+document.querySelectorAll(".dropdown-toggle").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        btn.parentElement.classList.toggle("aberto");
+    });
+});
+document.addEventListener("click", () => {
+    document.querySelectorAll(".menu-dropdown.aberto").forEach((el) => el.classList.remove("aberto"));
+});
+
+// ==========================================
+// MODAL 1: FOTOS (GALERIA IMEDIATA)
+// ==========================================
+const modalUpload = document.getElementById('modal-upload');
+const btnAbrirModal = document.getElementById('btn-abrir-modal');
+const btnFecharModal = document.getElementById('btn-fechar-modal');
+const inputFotos = document.getElementById('input-fotos');
+const btnEscolherFotos = document.getElementById('btn-escolher-fotos');
+const btnEnviarFotos = document.getElementById('btn-enviar-fotos');
+const qtdSelecionada = document.getElementById('qtd-selecionada');
+const statusModal = document.getElementById('status-modal');
+const avisoPrincipal = document.getElementById('aviso-principal');
+
+function abrirModalUpload() {
+    arquivosSelecionados = [];
+    inputFotos.value = '';
+    qtdSelecionada.textContent = 'Nenhuma foto selecionada';
+    statusModal.textContent = '';
+    btnEnviarFotos.disabled = true;
+    btnEscolherFotos.disabled = false;
+    modalUpload.classList.add('ativo');
+    modalUpload.setAttribute('aria-hidden', 'false');
+}
+
+function fecharModalUpload() {
+    modalUpload.classList.remove('ativo');
+    modalUpload.setAttribute('aria-hidden', 'true');
+}
+
+btnAbrirModal.addEventListener('click', abrirModalUpload);
+btnFecharModal.addEventListener('click', fecharModalUpload);
+modalUpload.addEventListener('click', (e) => {
+    if (e.target === modalUpload && !btnFecharModal.disabled && arquivosSelecionados.length === 0) {
+        fecharModalUpload();
+    }
+});
+
+btnEscolherFotos.addEventListener('click', () => inputFotos.click());
+
+inputFotos.addEventListener('change', (e) => {
+    arquivosSelecionados = Array.from(e.target.files || []);
+    statusModal.textContent = '';
+
+    if (arquivosSelecionados.length > 0) {
+        qtdSelecionada.textContent = arquivosSelecionados.length === 1
+            ? '1 foto selecionada'
+            : `${arquivosSelecionados.length} fotos selecionadas`;
+        btnEnviarFotos.disabled = false;
+    } else {
+        qtdSelecionada.textContent = 'Nenhuma foto selecionada';
+        btnEnviarFotos.disabled = true;
+    }
+});
+
+// Comprime imagem antes de enviar (máx 1400px, JPEG 82%) tambem para IOS
+function comprimirImagem(file, maxSize = 1400, quality = 0.82) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+                let { width, height } = img;
+                if (width > maxSize || height > maxSize) {
+                    if (width > height) {
+                        height = Math.round((height * maxSize) / width);
+                        width = maxSize;
+                    } else {
+                        width = Math.round((width * maxSize) / height);
+                        height = maxSize;
+                    }
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+                const resultado = canvas.toDataURL('image/jpeg', quality);
+                canvas.width = 0;
+                canvas.height = 0;
+                resolve(resultado);
+            };
+            img.onerror = reject;
+            img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
+}
+
+btnEnviarFotos.addEventListener('click', async () => {
+    if (!arquivosSelecionados.length) return;
+
+    btnEnviarFotos.disabled = true;
+    btnEscolherFotos.disabled = true;
+    btnFecharModal.disabled = true;
+    let enviadas = 0;
+
+    for (let i = 0; i < arquivosSelecionados.length; i++) {
+        statusModal.textContent = `Enviando foto ${i + 1} de ${arquivosSelecionados.length}...`;
+        try {
+            const base64 = await comprimirImagem(arquivosSelecionados[i]);
+            const res = await fetch(API_URL_FOTOS, {
+                method: 'POST',
+                body: JSON.stringify({ action: 'upload_photo', fileBase64: base64 })
+            });
+            const data = await res.json();
+            if (data.status === 'ok') enviadas++;
+        } catch (err) {
+            console.error('Erro ao enviar foto:', err);
+        }
+    }
+
+    btnFecharModal.disabled = false;
+
+    if (enviadas > 0) {
+        statusModal.textContent = 'Pronto! Atualizando galeria...';
+        setTimeout(async () => {
+            fecharModalUpload();
+            avisoPrincipal.textContent = enviadas === 1
+                ? '1 foto adicionada ao álbum!'
+                : `${enviadas} fotos adicionadas ao álbum!`;
+            await carregarGaleria();
+        }, 400);
+    } else {
+        btnEscolherFotos.disabled = false;
+        btnEnviarFotos.disabled = false;
+        statusModal.textContent = 'Não foi possível enviar. Tente novamente.';
+    }
+});
+
+// ==========================================
+// MODAL 2: AVISO ANTES DE IR AO GOOGLE DRIVE
+// ==========================================
+const modalDriveVideos = document.getElementById('modal-drive-videos');
+const btnAbrirModalDrive = document.getElementById('btn-abrir-modal-drive');
+const btnFecharModalDrive = document.getElementById('btn-fechar-modal-drive');
+const btnIrDrive = document.getElementById('btn-ir-drive');
+
+function abrirModalDrive() {
+    modalDriveVideos.classList.add('ativo');
+    modalDriveVideos.setAttribute('aria-hidden', 'false');
+}
+
+function fecharModalDrive() {
+    modalDriveVideos.classList.remove('ativo');
+    modalDriveVideos.setAttribute('aria-hidden', 'true');
+}
+
+btnAbrirModalDrive.addEventListener('click', abrirModalDrive);
+btnFecharModalDrive.addEventListener('click', fecharModalDrive);
+
+modalDriveVideos.addEventListener('click', (e) => {
+    if (e.target === modalDriveVideos) {
+        fecharModalDrive();
+    }
+});
+
+btnIrDrive.addEventListener('click', () => {
+    setTimeout(() => {
+        fecharModalDrive();
+        avisoPrincipal.textContent = 'Abrimos o Google Drive em outra aba para o envio dos seus vídeos!';
+    }, 250);
+});
+
+// ==========================================
+// GALERIA E LIGHTBOX
+// ==========================================
+function montarLinkDownload(fileId) {
+    return `https://drive.google.com/uc?export=download&id=${fileId}`;
+}
+
+async function carregarGaleria() {
+    const container = document.getElementById('galeria-dinamica');
+    try {
+        const res = await fetch(API_URL_FOTOS + '?action=feed');
+        const data = await res.json();
+        fotosCarregadas = data.posts || [];
+
+        if (!fotosCarregadas.length) {
+            container.innerHTML = '<p style="grid-column: 1 / -1; text-align: center;">Nenhuma foto enviada ainda. Seja o primeiro!</p>';
+            return;
+        }
+
+        container.innerHTML = fotosCarregadas.map((foto, idx) => {
+            const curtiu = curtidasSalvas.includes(foto.post_id);
+            const urlImg = `https://lh3.googleusercontent.com/d/${foto.drive_file_id}=w1080`;
+            const urlDownload = montarLinkDownload(foto.drive_file_id);
+
+            return `
+                <article class="card-grande-dia" data-post-id="${foto.post_id}">
+                    <img src="${urlImg}" alt="Foto O Grande Dia" loading="lazy" onclick="abrirLightbox(${idx})">
+                    <div class="card-acoes">
+                        <button type="button" class="btn-curtir" onclick="alternarCurtida('${foto.post_id}', this)">
+                            ${curtiu ? '❤️' : '🤍'} <span class="qtd">${foto.curtidas}</span>
+                        </button>
+                        <a href="${urlDownload}" target="_blank" download class="btn-baixar">⬇ Baixar</a>
+                    </div>
+                </article>
+            `;
+        }).join('');
+    } catch (err) {
+        container.innerHTML = '<p style="grid-column: 1 / -1; text-align: center;">Erro ao carregar as fotos.</p>';
+    }
+}
+
+async function alternarCurtida(postId, btnCard) {
+    const foto = fotosCarregadas.find(item => item.post_id === postId);
+    let qtd = foto ? Number(foto.curtidas) || 0 : 0;
+    const jaCurtiu = curtidasSalvas.includes(postId);
+    const delta = jaCurtiu ? -1 : 1;
+
+    if (jaCurtiu) {
+        curtidasSalvas = curtidasSalvas.filter(id => id !== postId);
+        qtd = Math.max(0, qtd - 1);
+    } else {
+        curtidasSalvas.push(postId);
+        qtd = qtd + 1;
+    }
+
+    if (foto) {
+        foto.curtidas = qtd;
+    }
+    localStorage.setItem('curtidas_grande_dia', JSON.stringify(curtidasSalvas));
+
+    const cardBtn = btnCard || document.querySelector(`.card-grande-dia[data-post-id="${postId}"] .btn-curtir`);
+    if (cardBtn) {
+        cardBtn.innerHTML = `${!jaCurtiu ? '❤️' : '🤍'} <span class="qtd">${qtd}</span>`;
+    }
+
+    if (fotosCarregadas[indexAtual] && fotosCarregadas[indexAtual].post_id === postId) {
+        atualizarBotaoLightbox(postId, qtd);
+    }
+
+    await fetch(API_URL_FOTOS, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'like', post_id: postId, delta })
+    });
+}
+
+// Lightbox + Botões Curtir e Baixar + Swipe (Deslizar o dedo no celular)
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const lightboxBaixar = document.getElementById("lightbox-baixar");
+const lightboxCurtir = document.getElementById("lightbox-curtir");
+const lightboxAcoes = document.querySelector(".lightbox-acoes");
+const prev = document.querySelector(".prev");
+const next = document.querySelector(".next");
+const btnClose = document.querySelector(".lightbox-close");
+
+let toqueInicioX = 0;
+let toqueAtualX = 0;
+let arrastando = false;
+
+function atualizarBotaoLightbox(postId, qtd) {
+    const curtiu = curtidasSalvas.includes(postId);
+    lightboxCurtir.innerHTML = `${curtiu ? '❤️' : '🤍'} <span id="lightbox-qtd">${qtd}</span>`;
+}
+
+function aplicarEstadoLightbox(foto) {
+    lightboxImg.src = `https://lh3.googleusercontent.com/d/${foto.drive_file_id}=w1600`;
+    lightboxBaixar.href = montarLinkDownload(foto.drive_file_id);
+    atualizarBotaoLightbox(foto.post_id, Number(foto.curtidas) || 0);
+}
+
+function trocarFoto(novoIndex, direcao = "fade") {
+    if (!fotosCarregadas.length) return;
+    indexAtual = (novoIndex + fotosCarregadas.length) % fotosCarregadas.length;
+    const foto = fotosCarregadas[indexAtual];
+
+    if (direcao === "esquerda") {
+        lightboxImg.style.transform = "translateX(-80px) scale(0.95)";
+    } else if (direcao === "direita") {
+        lightboxImg.style.transform = "translateX(80px) scale(0.95)";
+    }
+    lightboxImg.style.opacity = 0;
+
+    setTimeout(() => {
+        aplicarEstadoLightbox(foto);
+
+        lightboxImg.style.transition = "none";
+        if (direcao === "esquerda") {
+            lightboxImg.style.transform = "translateX(80px) scale(0.95)";
+        } else if (direcao === "direita") {
+            lightboxImg.style.transform = "translateX(-80px) scale(0.95)";
+        }
+
+        void lightboxImg.offsetWidth;
+
+        lightboxImg.style.transition = "transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.25s ease";
+        lightboxImg.style.transform = "translateX(0) scale(1)";
+        lightboxImg.style.opacity = 1;
+    }, 180);
+}
+
+function abrirLightbox(idx) {
+    if (!fotosCarregadas.length) return;
+    indexAtual = (idx + fotosCarregadas.length) % fotosCarregadas.length;
+    lightboxImg.style.transition = "transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s ease";
+    lightboxImg.style.transform = "translateX(0) scale(1)";
+    lightboxImg.style.opacity = 1;
+    aplicarEstadoLightbox(fotosCarregadas[indexAtual]);
+    lightbox.classList.add("ativo");
+}
+
+function fecharLightbox() {
+    lightbox.classList.remove("ativo");
+}
+
+lightboxCurtir.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const foto = fotosCarregadas[indexAtual];
+    if (foto) {
+        alternarCurtida(foto.post_id);
+    }
+});
+
+next.addEventListener("click", (e) => {
+    e.stopPropagation();
+    trocarFoto(indexAtual + 1, "esquerda");
+});
+
+prev.addEventListener("click", (e) => {
+    e.stopPropagation();
+    trocarFoto(indexAtual - 1, "direita");
+});
+
+lightboxAcoes.addEventListener("click", (e) => {
+    e.stopPropagation();
+});
+
+lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox || e.target === btnClose) {
+        fecharLightbox();
+    }
+});
+
+document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("ativo")) return;
+    if (e.key === "Escape") fecharLightbox();
+    if (e.key === "ArrowRight") trocarFoto(indexAtual + 1, "esquerda");
+    if (e.key === "ArrowLeft") trocarFoto(indexAtual - 1, "direita");
+});
+
+lightbox.addEventListener("touchstart", (e) => {
+    if (!lightbox.classList.contains("ativo")) return;
+    if (e.target.closest("button, a, .lightbox-acoes")) return;
+    toqueInicioX = e.touches[0].clientX;
+    toqueAtualX = toqueInicioX;
+    arrastando = true;
+    lightboxImg.style.transition = "none";
+}, { passive: true });
+
+lightbox.addEventListener("touchmove", (e) => {
+    if (!arrastando) return;
+    toqueAtualX = e.touches[0].clientX;
+    const diferencaX = toqueAtualX - toqueInicioX;
+    lightboxImg.style.transform = `translateX(${diferencaX}px) rotate(${diferencaX * 0.03}deg)`;
+}, { passive: true });
+
+lightbox.addEventListener("touchend", () => {
+    if (!arrastando) return;
+    arrastando = false;
+
+    const diferencaX = toqueAtualX - toqueInicioX;
+    const limiteMinimo = 50;
+
+    lightboxImg.style.transition = "transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.25s ease";
+
+    if (diferencaX < -limiteMinimo) {
+        trocarFoto(indexAtual + 1, "esquerda");
+    } else if (diferencaX > limiteMinimo) {
+        trocarFoto(indexAtual - 1, "direita");
+    } else {
+        lightboxImg.style.transform = "translateX(0) rotate(0deg)";
+    }
+
+    toqueInicioX = 0;
+    toqueAtualX = 0;
+});
+
+carregarGaleria();
+</script>
+
+<footer class="rodape">
+    <div class="footer-content">
+        <p class="frase-footer">"¹⁴ Acima de tudo, porém, revistam-se do amor, que é o elo perfeito. Colossenses 3:14"</p>
+        <h2 class="hashtag">#VitoriaEThiago</h2>
+        <div class="social-links">
+            <span>Siga nossa contagem regressiva!</span>
+        </div>
+        <hr class="divisor-footer">
+        <p class="creditos">© 2026 - Desenvolvido Thiago F.</p>
+    </div>
+</footer>
+</body>
+</html>

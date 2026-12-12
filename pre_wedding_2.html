@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+    <meta charset="UTF-8">
+    <title>Galeria de fotos</title>
+    <link rel="stylesheet" href="CSS/base.css">
+    <link rel="stylesheet" href="CSS/galeria.css">
+    <link rel="stylesheet" href="CSS/rodape-fixo.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="menu">
+    <input type="checkbox" id="menu-check">
+
+    <label for="menu-check" class="menu-icon">
+        <span class="menu-text">MENU</span>
+        <div class="hamburguer">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </label>
+
+    <div class="menu-links">
+        <a href="index.html">Home</a>
+
+        <div class="menu-dropdown">
+            <button type="button" class="dropdown-toggle">Galeria ▾</button>
+            <div class="dropdown-menu">
+                <a href="pre_wedding_1.html">Pré-Wedding 1</a>
+                <a href="pre_wedding_2.html">Pré-Wedding 2</a>
+                <a href="grande_dia.html">O Grande Dia</a>
+            </div>
+        </div>
+
+        <a href="presentes.html">Lista de Presentes</a>
+        <a href="convidados.html">Confirmar Presença</a>
+    </div>
+</nav>
+
+    <section class="cabecalho-galeria">
+        <h1>Pré Wedding 2</h1>
+        <p>"Porque um ensaio só, não bastava para contar a nossa história." </p>
+    </section>
+
+    <div>
+        <p>Erro Servidor! em desenvolvimento.</p>
+    </div>
+
+
+    <!--
+
+    <section class="galeria">
+        <img src="IMAGENS/FOTOS/IMG_1315.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1339.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1367.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1371.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1378.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1391.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1392.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1419.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1420.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1423.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1425.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1429.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1453.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1457.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1465.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1480.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1493.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1500.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1502.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1509.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1514.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1516.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1583.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1589.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1594.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1612.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1622.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1624.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1626.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1640.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1656.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1661.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1690.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1694.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1699.webp" alt="Foto galeria">
+        <img src="IMAGENS/FOTOS/IMG_1700.webp" alt="Foto galeria">
+    </section>
+
+    -->
+
+<div id="lightbox" class="lightbox">
+    <button class="lightbox-close">×</button>
+    <button class="prev">❮</button>
+    <img id="lightbox-img" src="" alt="Imagem ampliada">
+    <button class="next">❯</button>
+</div>
+
+<script>
+const imagens = document.querySelectorAll(".galeria img");
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const prev = document.querySelector(".prev");
+const next = document.querySelector(".next");
+const btnClose = document.querySelector(".lightbox-close");
+
+document.querySelectorAll(".dropdown-toggle").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        btn.parentElement.classList.toggle("aberto");
+    });
+});
+
+document.addEventListener("click", () => {
+    document.querySelectorAll(".menu-dropdown.aberto").forEach((el) => {
+        el.classList.remove("aberto");
+    });
+});
+
+let indexAtual = 0;
+
+function trocarFoto(novoIndex, direcao = "fade") {
+    indexAtual = (novoIndex + imagens.length) % imagens.length;
+
+    if (direcao === "esquerda") {
+        lightboxImg.style.transform = "translateX(-80px) scale(0.95)";
+    } else if (direcao === "direita") {
+        lightboxImg.style.transform = "translateX(80px) scale(0.95)";
+    }
+    lightboxImg.style.opacity = 0;
+
+    setTimeout(() => {
+        lightboxImg.src = imagens[indexAtual].src;
+        
+        lightboxImg.style.transition = "none";
+        if (direcao === "esquerda") {
+            lightboxImg.style.transform = "translateX(80px) scale(0.95)";
+        } else if (direcao === "direita") {
+            lightboxImg.style.transform = "translateX(-80px) scale(0.95)";
+        }
+
+        void lightboxImg.offsetWidth;
+
+        lightboxImg.style.transition = "transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.25s ease";
+        lightboxImg.style.transform = "translateX(0) scale(1)";
+        lightboxImg.style.opacity = 1;
+    }, 180);
+}
+
+function abrirLightbox(index) {
+    indexAtual = index;
+    lightboxImg.style.transition = "transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s ease";
+    lightboxImg.style.transform = "translateX(0) scale(1)";
+    lightboxImg.style.opacity = 1;
+    lightboxImg.src = imagens[indexAtual].src;
+    lightbox.classList.add("ativo");
+}
+
+function fecharLightbox() {
+    lightbox.classList.remove("ativo");
+}
+
+imagens.forEach((img, index) => {
+    img.addEventListener("click", () => abrirLightbox(index));
+});
+
+next.addEventListener("click", (e) => {
+    e.stopPropagation();
+    trocarFoto(indexAtual + 1, "esquerda");
+});
+
+prev.addEventListener("click", (e) => {
+    e.stopPropagation();
+    trocarFoto(indexAtual - 1, "direita");
+});
+
+lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox || e.target === btnClose) {
+        fecharLightbox();
+    }
+});
+
+document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("ativo")) return;
+    if (e.key === "Escape") fecharLightbox();
+    if (e.key === "ArrowRight") trocarFoto(indexAtual + 1, "esquerda");
+    if (e.key === "ArrowLeft") trocarFoto(indexAtual - 1, "direita");
+});
+
+// Suporte a Swipe (Deslizar o dedo no celular)
+let toqueInicioX = 0;
+let toqueAtualX = 0;
+let arrastando = false;
+
+lightbox.addEventListener("touchstart", (e) => {
+    if (e.target.tagName === "BUTTON") return;
+    toqueInicioX = e.touches[0].clientX;
+    arrastando = true;
+    lightboxImg.style.transition = "none";
+}, { passive: true });
+
+lightbox.addEventListener("touchmove", (e) => {
+    if (!arrastando) return;
+    toqueAtualX = e.touches[0].clientX;
+    const diferencaX = toqueAtualX - toqueInicioX;
+    
+    lightboxImg.style.transform = `translateX(${diferencaX}px) rotate(${diferencaX * 0.03}deg)`;
+}, { passive: true });
+
+lightbox.addEventListener("touchend", (e) => {
+    if (!arrastando) return;
+    arrastando = false;
+    
+    const diferencaX = toqueAtualX - toqueInicioX;
+    const limiteMinimo = 50;
+
+    lightboxImg.style.transition = "transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.25s ease";
+
+    if (toqueAtualX === 0) return;
+
+    if (diferencaX < -limiteMinimo) {
+        trocarFoto(indexAtual + 1, "esquerda");
+    } else if (diferencaX > limiteMinimo) {
+        trocarFoto(indexAtual - 1, "direita");
+    } else {
+        lightboxImg.style.transform = "translateX(0) rotate(0deg)";
+    }
+
+    toqueInicioX = 0;
+    toqueAtualX = 0;
+});
+</script>
+
+<footer class="rodape">
+    <div class="footer-content">
+        <p class="frase-footer">"¹⁴ Acima de tudo, porém, revistam-se do amor, que é o elo perfeito. Colossenses 3:14"</p>
+        <h2 class="hashtag">#VitoriaEThiago</h2>
+        <div class="social-links">
+            <span>Siga nossa contagem regressiva!</span>
+        </div>
+        <hr class="divisor-footer">
+        <p class="creditos">© 2026 - Desenvolvido Thiago F.</p>
+    </div>
+</footer>
+</body>
+</html>
