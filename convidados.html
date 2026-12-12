@@ -18,18 +18,24 @@
 
 <nav class="menu">
     <input type="checkbox" id="menu-check">
-    
     <label for="menu-check" class="menu-icon">
-        <span class="menu-text">MENU</span> <div class="hamburguer">
+        <span class="menu-text">MENU</span>
+        <div class="hamburguer">
             <span></span>
             <span></span>
             <span></span>
         </div>
     </label>
-
     <div class="menu-links">
         <a href="index.html">Home</a>
-        <a href="galeria.html">Galeria</a>
+        <div class="menu-dropdown">
+            <button type="button" class="dropdown-toggle">Galeria ▾</button>
+            <div class="dropdown-menu">
+                <a href="pre_wedding_1.html">Pré-Wedding 1</a>
+                <a href="pre_wedding_2.html">Pré-Wedding 2</a>
+                <a href="grande_dia.html">O Grande Dia</a>
+            </div>
+        </div>
         <a href="presentes.html">Lista de Presentes</a>
         <a href="convidados.html">Confirmar Presença</a>
     </div>
@@ -42,6 +48,21 @@
     </div>
 </div>
 
+<script>
+    document.querySelectorAll(".dropdown-toggle").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        btn.parentElement.classList.toggle("aberto");
+    });
+});
+
+    document.addEventListener("click", () => { 
+    document.querySelectorAll(".menu-dropdown.aberto").forEach((el) => {
+        el.classList.remove("aberto");
+    });
+});
+</script>
 
 <footer class="rodape">
     <div class="footer-content">
